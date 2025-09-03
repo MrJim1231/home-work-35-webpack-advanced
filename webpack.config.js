@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
 import CopyWebpackPlugin from "copy-webpack-plugin";
+import MiniCssExtractPlugin from "mini-css-extract-plugin";
 
 // эмуляция __dirname в ES-модулях
 const __filename = fileURLToPath(import.meta.url);
@@ -47,6 +48,9 @@ export default {
         },
       ],
     }),
+    new MiniCssExtractPlugin({
+      filename: "assets/css/[name].[hash].css",
+    }),
   ],
   optimization: {
     splitChunks: {
@@ -61,7 +65,7 @@ export default {
     rules: [
       {
         test: /\.css$/,
-        use: ["style-loader", "css-loader"],
+        use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
       {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,
