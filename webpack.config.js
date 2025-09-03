@@ -40,6 +40,34 @@ const setCssLoaders = (extra) => {
   return loaders;
 };
 
+const setPlugins = () => {
+  const plugins = [
+    new HtmlWebpackPlugin({
+      template: "./index.html",
+    }),
+    new CleanWebpackPlugin(),
+    new CopyWebpackPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, "src", "favicon.png"),
+          to: path.resolve(__dirname, "dist", "favicon.png"),
+        },
+      ],
+    }),
+    new MiniCssExtractPlugin({
+      filename: getFilename("css"),
+    }),
+  ];
+
+  if (IS_PROD) {
+    //Add production
+  }
+  if (IS_DEV) {
+    //Add dev
+  }
+  return plugins;
+};
+
 // эмуляция __dirname в ES-модулях
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -73,23 +101,7 @@ export default {
     port: 4200,
     hot: false,
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./index.html",
-    }),
-    new CleanWebpackPlugin(),
-    new CopyWebpackPlugin({
-      patterns: [
-        {
-          from: path.resolve(__dirname, "src", "favicon.png"),
-          to: path.resolve(__dirname, "dist", "favicon.png"),
-        },
-      ],
-    }),
-    new MiniCssExtractPlugin({
-      filename: getFilename("css"),
-    }),
-  ],
+  plugins: setPlugins(),
   optimization: optimize(),
   performance: {
     maxAssetSize: 512000, // 500 KB
