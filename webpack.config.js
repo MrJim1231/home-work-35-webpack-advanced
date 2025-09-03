@@ -4,6 +4,24 @@ import HtmlWebpackPlugin from "html-webpack-plugin";
 import { CleanWebpackPlugin } from "clean-webpack-plugin";
 import CopyWebpackPlugin from "copy-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
+import CssMinimizerWebpackPlugin from "css-minimizer-webpack-plugin";
+// import { optimize } from "webpack";
+
+const optimize = () => {
+  const config = {
+    splitChunks: {
+      chunks: "all",
+    },
+    minimizer: [new CssMinimizerWebpackPlugin()],
+  };
+  if (IS_PROD) {
+    //Add production
+  }
+  if (IS_DEV) {
+    //Add dev
+  }
+  return config;
+};
 
 const IS_DEV = process.env.NODE_ENV === "development";
 const IS_PROD = process.env.NODE_ENV === "production";
@@ -24,7 +42,7 @@ export default {
   },
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "[name].[hash].js",
+    filename: "[name].[fullhash].js",
     // clean: true,
   },
   resolve: {
@@ -55,14 +73,10 @@ export default {
       ],
     }),
     new MiniCssExtractPlugin({
-      filename: "assets/css/[name].[hash].css",
+      filename: "assets/css/[name].[fullhash].css",
     }),
   ],
-  optimization: {
-    splitChunks: {
-      chunks: "all",
-    },
-  },
+  optimization: optimize(),
   performance: {
     maxAssetSize: 512000, // 500 KB
     maxEntrypointSize: 512000, // 500 KB
@@ -77,14 +91,14 @@ export default {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,
         type: "asset/resource",
         generator: {
-          filename: "assets/images/[name].[hash][ext]",
+          filename: "assets/images/[name].[fullhash][ext]",
         },
       },
       {
         test: /\.(woff|woff2|ttf|eot|otf)$/i,
         type: "asset/resource",
         generator: {
-          filename: "assets/fonts/[name].[hash][ext]",
+          filename: "assets/fonts/[name].[fullhash][ext]",
         },
       },
       {
