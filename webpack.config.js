@@ -32,6 +32,14 @@ const optimize = () => {
 const getFilename = (ext) =>
   `assets/${ext}/[name]${IS_DEV ? "" : ".[fullhash]"}.${ext}`;
 
+const setCssLoaders = (extra) => {
+  const loaders = [MiniCssExtractPlugin.loader, "css-loader"];
+  if (extra) {
+    loaders.push(extra);
+  }
+  return loaders;
+};
+
 // эмуляция __dirname в ES-модулях
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -91,15 +99,15 @@ export default {
     rules: [
       {
         test: /\.css$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader"],
+        use: setCssLoaders(),
       },
       {
         test: /\.s[ac]ss$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
+        use: setCssLoaders("sass-loader"),
       },
       {
         test: /\.less$/,
-        use: [MiniCssExtractPlugin.loader, "css-loader", "less-loader"],
+        use: setCssLoaders("less-loader"),
       },
       {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,

@@ -1,7 +1,7 @@
 import "@css/style.css";
 import "@less/style.less";
-import "@scss/style.scss";
-import "@scss/style.sass";
+import "@sass/style.scss";
+import "@sass/style.sass";
 import $ from "jquery";
 import Post from "@model/post.js";
 import jsonData from "@assets/data.json";
