@@ -55,6 +55,9 @@ export default {
       "@model": path.resolve(__dirname, "src/model"),
       "@css": path.resolve(__dirname, "src/css"),
       "@assets": path.resolve(__dirname, "src/assets"),
+      "@less": path.resolve(__dirname, "src/less"),
+      "@scss": path.resolve(__dirname, "src/scss"),
+      "@sass": path.resolve(__dirname, "src/sass"),
     },
   },
   target: "web",
@@ -89,6 +92,10 @@ export default {
       {
         test: /\.css$/,
         use: [MiniCssExtractPlugin.loader, "css-loader"],
+      },
+      {
+        test: /\.less$/,
+        use: [MiniCssExtractPlugin.loader, "css-loader", "less-loader"],
       },
       {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,

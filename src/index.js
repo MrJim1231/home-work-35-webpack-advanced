@@ -1,4 +1,5 @@
 import "@css/style.css";
+import "@less/style.less";
 import $ from "jquery";
 import Post from "@model/post.js";
 import jsonData from "@assets/data.json";
