@@ -94,6 +94,10 @@ export default {
         use: [MiniCssExtractPlugin.loader, "css-loader"],
       },
       {
+        test: /\.s[ac]ss$/,
+        use: [MiniCssExtractPlugin.loader, "css-loader", "sass-loader"],
+      },
+      {
         test: /\.less$/,
         use: [MiniCssExtractPlugin.loader, "css-loader", "less-loader"],
       },
