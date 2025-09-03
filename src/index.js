@@ -22,3 +22,8 @@ async function start() {
 }
 
 start().then((res) => console.log(res));
+
+class Util {
+  static id = Date.now();
+}
+console.log("Util Id:", Util.id);

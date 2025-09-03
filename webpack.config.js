@@ -5,7 +5,7 @@ import { CleanWebpackPlugin } from "clean-webpack-plugin";
 import CopyWebpackPlugin from "copy-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import CssMinimizerWebpackPlugin from "css-minimizer-webpack-plugin";
-// import { optimize } from "webpack";
+import TerserPlugin from "terser-webpack-plugin";
 
 const IS_DEV = process.env.NODE_ENV === "development";
 const IS_PROD = process.env.NODE_ENV === "production";
@@ -18,7 +18,7 @@ const optimize = () => {
     splitChunks: {
       chunks: "all",
     },
-    minimizer: [new CssMinimizerWebpackPlugin()],
+    minimizer: [new CssMinimizerWebpackPlugin(), new TerserPlugin()],
   };
   if (IS_PROD) {
     //Add production
