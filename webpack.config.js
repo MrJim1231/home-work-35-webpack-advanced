@@ -73,7 +73,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default {
-  mode: "development",
+  mode: IS_PROD ? "production" : "development",
   context: path.resolve(__dirname, "src"),
   entry: {
     main: "./index.js",
@@ -110,6 +110,16 @@ export default {
   module: {
     rules: [
       {
+        test: /\.m?js$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: ["@babel/preset-env"],
+          },
+        },
+      },
+      {
         test: /\.css$/,
         use: setCssLoaders(),
       },
@@ -125,14 +135,14 @@ export default {
         test: /\.(png|jpe?g|gif|svg|webp)$/i,
         type: "asset/resource",
         generator: {
-          filename: "assets/images/[name].[fullhash][ext]",
+          filename: "assets/images/[name].[contenthash][ext]",
         },
       },
       {
         test: /\.(woff|woff2|ttf|eot|otf)$/i,
         type: "asset/resource",
         generator: {
-          filename: "assets/fonts/[name].[fullhash][ext]",
+          filename: "assets/fonts/[name].[contenthash][ext]",
         },
       },
       {

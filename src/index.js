@@ -16,3 +16,9 @@ $("pre").addClass("code").html(post.toString());
 console.log(jsonData);
 console.log(xmlData);
 console.log(csvData);
+
+async function start() {
+  return await new Promise((r) => setTimeout(() => r("Async done."), 2000));
+}
+
+start().then((res) => console.log(res));
