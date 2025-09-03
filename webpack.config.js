@@ -7,6 +7,12 @@ import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import CssMinimizerWebpackPlugin from "css-minimizer-webpack-plugin";
 // import { optimize } from "webpack";
 
+const IS_DEV = process.env.NODE_ENV === "development";
+const IS_PROD = process.env.NODE_ENV === "production";
+
+console.log("IS DEV:", IS_DEV);
+console.log("IS PROD:", IS_PROD);
+
 const optimize = () => {
   const config = {
     splitChunks: {
@@ -23,11 +29,8 @@ const optimize = () => {
   return config;
 };
 
-const IS_DEV = process.env.NODE_ENV === "development";
-const IS_PROD = process.env.NODE_ENV === "production";
-
-console.log("IS DEV:", IS_DEV);
-console.log("IS PROD:", IS_PROD);
+const getFilename = (ext) =>
+  `assets/${ext}/[name]${IS_DEV ? "" : ".[fullhash]"}.${ext}`;
 
 // эмуляция __dirname в ES-модулях
 const __filename = fileURLToPath(import.meta.url);
@@ -42,7 +45,7 @@ export default {
   },
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "[name].[fullhash].js",
+    filename: getFilename("js"),
     // clean: true,
   },
   resolve: {
@@ -73,7 +76,7 @@ export default {
       ],
     }),
     new MiniCssExtractPlugin({
-      filename: "assets/css/[name].[fullhash].css",
+      filename: getFilename("css"),
     }),
   ],
   optimization: optimize(),
