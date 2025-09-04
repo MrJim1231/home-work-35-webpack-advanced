@@ -6,6 +6,7 @@ import CopyWebpackPlugin from "copy-webpack-plugin";
 import MiniCssExtractPlugin from "mini-css-extract-plugin";
 import CssMinimizerWebpackPlugin from "css-minimizer-webpack-plugin";
 import TerserPlugin from "terser-webpack-plugin";
+import EslintWebpackPlugin from "eslint-webpack-plugin";
 
 const IS_DEV = process.env.NODE_ENV === "development";
 const IS_PROD = process.env.NODE_ENV === "production";
@@ -69,6 +70,11 @@ const setPlugins = () => {
     }),
     new MiniCssExtractPlugin({
       filename: getFilename("css"),
+    }),
+    new EslintWebpackPlugin({
+      extensions: ["js"],
+      configType: "eslintrc",
+      fix: true,
     }),
   ];
 
