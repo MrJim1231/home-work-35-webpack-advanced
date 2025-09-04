@@ -101,6 +101,7 @@ export default {
     port: 4200,
     hot: false,
   },
+  devtool: IS_DEV ? "source-map" : false,
   plugins: setPlugins(),
   optimization: optimize(),
   performance: {
