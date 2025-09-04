@@ -77,7 +77,7 @@ export default {
   context: path.resolve(__dirname, "src"),
   entry: {
     main: "./index.js",
-    stat: "./statistics.js",
+    stat: "./statistics.ts",
   },
   output: {
     path: path.resolve(__dirname, "dist"),
@@ -116,6 +116,16 @@ export default {
           loader: "babel-loader",
           options: {
             presets: ["@babel/preset-env"],
+          },
+        },
+      },
+      {
+        test: /\.ts$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: ["@babel/preset-env", "@babel/preset-typescript"],
           },
         },
       },
