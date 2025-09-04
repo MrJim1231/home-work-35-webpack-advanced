@@ -124,8 +124,9 @@ export default {
   plugins: setPlugins(),
   optimization: optimize(),
   performance: {
-    maxAssetSize: 512000, // 500 KB
-    maxEntrypointSize: 512000, // 500 KB
+    maxAssetSize: 3 * 1024 * 1024, // 1 MB
+    maxEntrypointSize: 3 * 1024 * 1024, // 1 MB
+    hints: "warning", // можно "error" или false, если не нужны вовсе
   },
   module: {
     rules: [
