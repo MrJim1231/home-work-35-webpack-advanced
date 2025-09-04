@@ -76,7 +76,7 @@ export default {
   mode: IS_PROD ? "production" : "development",
   context: path.resolve(__dirname, "src"),
   entry: {
-    main: "./index.js",
+    main: "./index.jsx",
     stat: "./statistics.ts",
   },
   output: {
@@ -126,6 +126,16 @@ export default {
           loader: "babel-loader",
           options: {
             presets: ["@babel/preset-env", "@babel/preset-typescript"],
+          },
+        },
+      },
+      {
+        test: /\.jsx$/,
+        exclude: /node_modules/,
+        use: {
+          loader: "babel-loader",
+          options: {
+            presets: ["@babel/preset-env", "@babel/preset-react"],
           },
         },
       },
