@@ -46,6 +46,7 @@
     "eslint": "^9.34.0",
     "eslint-webpack-plugin": "^5.0.2",
     "jquery": "^3.7.1",
+    "lodash": "^4.17.21",
     "normalize.css": "^8.0.1",
     "query": "^0.2.0"
   }

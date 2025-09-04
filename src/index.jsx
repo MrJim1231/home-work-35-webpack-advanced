@@ -8,6 +8,7 @@ import jsonData from "@assets/data.json";
 import logo from "@assets/icon-square-big.png";
 import xmlData from "@assets/data.xml";
 import csvData from "@assets/data.csv";
+import "@model/lodash";
 
 import React from "react";
 import * as ReactDOM from "react-dom/client";
