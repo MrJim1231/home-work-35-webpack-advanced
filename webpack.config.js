@@ -40,6 +40,19 @@ const setCssLoaders = (extra) => {
   return loaders;
 };
 
+const setJsLoaders = (extra) => {
+  const loaders = {
+    loader: "babel-loader",
+    options: {
+      presets: ["@babel/preset-env"],
+    },
+  };
+  if (extra) {
+    loaders.options.presets.push(extra);
+  }
+  return loaders;
+};
+
 const setPlugins = () => {
   const plugins = [
     new HtmlWebpackPlugin({
@@ -113,32 +126,17 @@ export default {
       {
         test: /\.m?js$/,
         exclude: /node_modules/,
-        use: {
-          loader: "babel-loader",
-          options: {
-            presets: ["@babel/preset-env"],
-          },
-        },
+        use: setJsLoaders(),
       },
       {
         test: /\.ts$/,
         exclude: /node_modules/,
-        use: {
-          loader: "babel-loader",
-          options: {
-            presets: ["@babel/preset-env", "@babel/preset-typescript"],
-          },
-        },
+        use: setJsLoaders("@babel/preset-typescript"),
       },
       {
         test: /\.jsx$/,
         exclude: /node_modules/,
-        use: {
-          loader: "babel-loader",
-          options: {
-            presets: ["@babel/preset-env", "@babel/preset-react"],
-          },
-        },
+        use: setJsLoaders("@babel/preset-react"),
       },
       {
         test: /\.css$/,
