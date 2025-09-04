@@ -11,8 +11,8 @@ import EslintWebpackPlugin from "eslint-webpack-plugin";
 const IS_DEV = process.env.NODE_ENV === "development";
 const IS_PROD = process.env.NODE_ENV === "production";
 
-console.log("IS DEV:", IS_DEV);
-console.log("IS PROD:", IS_PROD);
+// console.log("IS DEV:", IS_DEV);
+// console.log("IS PROD:", IS_PROD);
 
 const optimize = () => {
   const config = {
